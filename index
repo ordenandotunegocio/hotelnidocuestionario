@@ -1,1 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Nido · Cuestionario Inicial</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crema: #FAF8F4;
+    --arena: #C8A96E;
+    --arena-light: #E8D9BB;
+    --oscuro: #2C2416;
+    --gris: #7A7060;
+    --linea: #E5DDD0;
+    --blanco: #FFFFFF;
+    --error: #C0392B;
+  }
 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--crema);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--oscuro);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--blanco);
+    border-bottom: 1px solid var(--linea);
+    padding: 32px 24px 28px;
+    text-align: center;
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--arena);
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 300;
+    color: var(--oscuro);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: var(--gris);
+    font-weight: 300;
+    max-width: 460px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .header-line {
+    width: 40px;
+    height: 1px;
+    background: var(--arena);
+    margin: 16px auto 0;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: var(--blanco);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--linea);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .progress-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--arena);
+  }
+
+  .progress-bar {
+    height: 2px;
+    background: var(--linea);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--arena);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* FORM CONTAINER */
+  .form-container {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* BLOCKS */
+  .block {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .block.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* INTRO BLOCK */
+  .intro-block {
+    text-align: center;
+    padding: 20px 0 40px;
+  }
+
+  .intro-bird {
+    font-size: 48px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .intro-block h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .intro-block p {
+    font-size: 14px;
+    color: var(--gris);
+    line-height: 1.8;
+    max-width: 440px;
+    margin: 0 auto 12px;
+  }
+
+  .intro-details {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin: 28px 0;
+    flex-wrap: wrap;
+  }
+
+  .intro-detail {
+    text-align: center;
+  }
+
+  .intro-detail-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--arena);
+    display: block;
+    line-height: 1;
+  }
+
+  .intro-detail-label {
+    font-size: 11px;
+    color: var(--gris);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .section-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--arena);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--oscuro);
+    line-height: 1.2;
+  }
+
+  /* QUESTION */
+  .question {
+    margin-bottom: 36px;
+  }
+
+  .question-label {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--oscuro);
+    margin-bottom: 14px;
+    line-height: 1.5;
+    display: block;
+  }
+
+  .question-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: var(--arena);
+    margin-right: 6px;
+  }
+
+  /* OPTIONS */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--blanco);
+    user-select: none;
+  }
+
+  .option:hover {
+    border-color: var(--arena-light);
+    background: #FDFBF7;
+  }
+
+  .option.selected {
+    border-color: var(--arena);
+    background: #FBF6EC;
+  }
+
+  .option input[type="radio"] {
+    display: none;
+  }
+
+  .option-dot {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--linea);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .option.selected .option-dot {
+    border-color: var(--arena);
+    background: var(--arena);
+  }
+
+  .option.selected .option-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  .option-text {
+    font-size: 13.5px;
+    color: var(--oscuro);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* INPUT FIELDS */
+  .input-field {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--oscuro);
+    background: var(--blanco);
+    transition: border-color 0.2s ease;
+    outline: none;
+  }
+
+  .input-field:focus {
+    border-color: var(--arena);
+  }
+
+  .input-field::placeholder {
+    color: var(--gris);
+    font-weight: 300;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: var(--oscuro);
+    color: var(--blanco);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--arena);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--gris);
+    border: 1px solid var(--linea);
+    padding: 16px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gris);
+    color: var(--oscuro);
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    gap: 16px;
+  }
+
+  .btn-row.centered {
+    justify-content: center;
+  }
+
+  /* ERROR */
+  .error-msg {
+    color: var(--error);
+    font-size: 12px;
+    margin-top: 8px;
+    display: none;
+  }
+
+  .error-msg.visible { display: block; }
+
+  /* SUCCESS */
+  .success-block {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+  }
+
+  .success-block.visible { display: block; }
+
+  .success-icon {
+    font-size: 56px;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .success-block h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .success-block p {
+    font-size: 14px;
+    color: var(--gris);
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* LOADING */
+  .btn-primary.loading {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  @media (max-width: 480px) {
+    .form-container { padding: 32px 16px 60px; }
+    .intro-details { gap: 20px; }
+    .btn-row { flex-direction: column-reverse; }
+    .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Hotel Nido · Front Trainer</div>
+  <h1>Cuestionario de inicio</h1>
+  <p class="header-sub">Antes de tu primer turno, cuéntanos un poco sobre ti</p>
+  <div class="header-line"></div>
+</div>
+
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-info">
+    <span class="progress-label">Tu progreso</span>
+    <span class="progress-count" id="progressCount">1 / 5</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<div class="form-container">
+
+  <!-- INTRO -->
+  <div class="block active" id="block-intro">
+    <div class="intro-block">
+      <span class="intro-bird">🪺</span>
+      <h2>Bienvenido/a al equipo del Hotel Nido</h2>
+      <p>Antes de empezar queremos saber de dónde partes. Este cuestionario es tu punto de partida — al final del mes lo compararemos con tus resultados y verás con datos reales lo que ha cambiado.</p>
+      <p>No hay respuestas correctas ni incorrectas. Solo sé honesto/a.</p>
+      <div class="intro-details">
+        <div class="intro-detail">
+          <span class="intro-detail-num">14</span>
+          <span class="intro-detail-label">Preguntas</span>
+        </div>
+        <div class="intro-detail">
+          <span class="intro-detail-num">5'</span>
+          <span class="intro-detail-label">Minutos</span>
+        </div>
+        <div class="intro-detail">
+          <span class="intro-detail-num">5</span>
+          <span class="intro-detail-label">Bloques</span>
+        </div>
+      </div>
+      <div class="btn-row centered">
+        <button class="btn-primary" onclick="startForm()">Empezar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATOS PERSONALES -->
+  <div class="block" id="block-0">
+    <div class="section-header">
+      <span class="section-tag">Identificación</span>
+      <h2>Antes de empezar</h2>
+    </div>
+
+    <div class="question">
+      <label class="question-label">¿Cómo te llamas?</label>
+      <input type="text" class="input-field" id="nombre" placeholder="Tu nombre">
+      <div class="error-msg" id="err-nombre">Por favor escribe tu nombre</div>
+    </div>
+
+    <div class="question">
+      <label class="question-label">¿Cuál es tu apodo en el equipo del Hotel Nido?</label>
+      <input type="text" class="input-field" id="apodo" placeholder="Tu apodo (ej. Halcón, Cisne...)">
+      <div class="error-msg" id="err-apodo">Por favor escribe tu apodo</div>
+    </div>
+
+    <div class="question">
+      <label class="question-label">Tu email de contacto</label>
+      <input type="email" class="input-field" id="email" placeholder="correo@ejemplo.com">
+      <div class="error-msg" id="err-email">Por favor escribe un email válido</div>
+    </div>
+
+    <div class="btn-row">
+      <div></div>
+      <button class="btn-primary" onclick="nextBlock(0)">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- BLOQUE 1 -->
+  <div class="block" id="block-1">
+    <div class="section-header">
+      <span class="section-tag">Bloque 1 de 5</span>
+      <h2>Tu punto de partida profesional</h2>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">01.</span>¿Cuántos años llevas trabajando en recepción hotelera?</span>
+      <div class="options" data-field="anos_experiencia">
+        <label class="option"><input type="radio" name="anos_experiencia" value="Menos de 1 año"><span class="option-dot"></span><span class="option-text">Menos de 1 año</span></label>
+        <label class="option"><input type="radio" name="anos_experiencia" value="1-3 años"><span class="option-dot"></span><span class="option-text">1 a 3 años</span></label>
+        <label class="option"><input type="radio" name="anos_experiencia" value="3-5 años"><span class="option-dot"></span><span class="option-text">3 a 5 años</span></label>
+        <label class="option"><input type="radio" name="anos_experiencia" value="Más de 5 años"><span class="option-dot"></span><span class="option-text">Más de 5 años</span></label>
+      </div>
+      <div class="error-msg" id="err-anos_experiencia">Selecciona una opción</div>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">02.</span>¿En cuántos hoteles has trabajado?</span>
+      <div class="options" data-field="hoteles_trabajados">
+        <label class="option"><input type="radio" name="hoteles_trabajados" value="Solo en este"><span class="option-dot"></span><span class="option-text">Solo en este</span></label>
+        <label class="option"><input type="radio" name="hoteles_trabajados" value="En 2-3"><span class="option-dot"></span><span class="option-text">En 2 o 3</span></label>
+        <label class="option"><input type="radio" name="hoteles_trabajados" value="En más de 3"><span class="option-dot"></span><span class="option-text">En más de 3</span></label>
+      </div>
+      <div class="error-msg" id="err-hoteles_trabajados">Selecciona una opción</div>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">03.</span>¿Qué tipo de hotel es tu lugar de trabajo actual?</span>
+      <div class="options" data-field="tipo_hotel">
+        <label class="option"><input type="radio" name="tipo_hotel" value="Independiente"><span class="option-dot"></span><span class="option-text">Independiente</span></label>
+        <label class="option"><input type="radio" name="tipo_hotel" value="Cadena nacional"><span class="option-dot"></span><span class="option-text">Cadena nacional</span></label>
+        <label class="option"><input type="radio" name="tipo_hotel" value="Cadena internacional"><span class="option-dot"></span><span class="option-text">Cadena internacional</span></label>
+        <label class="option"><input type="radio" name="tipo_hotel" value="No estoy trabajando actualmente"><span class="option-dot"></span><span class="option-text">No estoy trabajando actualmente</span></label>
+      </div>
+      <div class="error-msg" id="err-tipo_hotel">Selecciona una opción</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="prevBlock(1)">Atrás</button>
+      <button class="btn-primary" onclick="nextBlock(1)">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2 -->
+  <div class="block" id="block-2">
+    <div class="section-header">
+      <span class="section-tag">Bloque 2 de 5</span>
+      <h2>Confianza en atención al cliente</h2>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">04.</span>Cuando un cliente llega con una queja, ¿cómo te sientes?</span>
+      <div class="options" data-field="gestion_quejas">
+        <label class="option"><input type="radio" name="gestion_quejas" value="Seguro/a, sé cómo manejarlo"><span class="option-dot"></span><span class="option-text">Seguro/a, sé cómo manejarlo</span></label>
+        <label class="option"><input type="radio" name="gestion_quejas" value="Me cuesta pero lo resuelvo"><span class="option-dot"></span><span class="option-text">Me cuesta pero lo resuelvo</span></label>
+        <label class="option"><input type="radio" name="gestion_quejas" value="Me genera bastante incomodidad"><span class="option-dot"></span><span class="option-text">Me genera bastante incomodidad</span></label>
+        <label class="option"><input type="radio" name="gestion_quejas" value="Prefiero que lo gestione otro"><span class="option-dot"></span><span class="option-text">Prefiero que lo gestione otro</span></label>
+      </div>
+      <div class="error-msg" id="err-gestion_quejas">Selecciona una opción</div>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">05.</span>¿Con qué frecuencia ofreces al cliente algún servicio o mejora durante el check-in o la estancia?</span>
+      <div class="options" data-field="frecuencia_venta">
+        <label class="option"><input type="radio" name="frecuencia_venta" value="Casi siempre que hay oportunidad"><span class="option-dot"></span><span class="option-text">Casi siempre que hay oportunidad</span></label>
+        <label class="option"><input type="radio" name="frecuencia_venta" value="A veces, si la situación lo pide"><span class="option-dot"></span><span class="option-text">A veces, si la situación lo pide</span></label>
+        <label class="option"><input type="radio" name="frecuencia_venta" value="Rara vez"><span class="option-dot"></span><span class="option-text">Rara vez</span></label>
+        <label class="option"><input type="radio" name="frecuencia_venta" value="Casi nunca"><span class="option-dot"></span><span class="option-text">Casi nunca</span></label>
+      </div>
+      <div class="error-msg" id="err-frecuencia_venta">Selecciona una opción</div>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">06.</span>Cuando un cliente rechaza una propuesta tuya, ¿cómo reaccionas?</span>
+      <div class="options" data-field="reaccion_rechazo">
+        <label class="option"><input type="radio" name="reaccion_rechazo" value="Lo acepto sin problema y sigo con naturalidad"><span class="option-dot"></span><span class="option-text">Lo acepto sin problema y sigo con naturalidad</span></label>
+        <label class="option"><input type="radio" name="reaccion_rechazo" value="Me cuesta un poco pero lo gestiono"><span class="option-dot"></span><span class="option-text">Me cuesta un poco pero lo gestiono</span></label>
+        <label class="option"><input type="radio" name="reaccion_rechazo" value="Me frena para volver a intentarlo"><span class="option-dot"></span><span class="option-text">Me frena para volver a intentarlo</span></label>
+        <label class="option"><input type="radio" name="reaccion_rechazo" value="Prefiero no proponer para evitar el rechazo"><span class="option-dot"></span><span class="option-text">Prefiero no proponer para evitar el rechazo</span></label>
+      </div>
+      <div class="error-msg" id="err-reaccion_rechazo">Selecciona una opción</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="prevBlock(2)">Atrás</button>
+      <button class="btn-primary" onclick="nextBlock(2)">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- BLOQUE 3 -->
+  <div class="block" id="block-3">
+    <div class="section-header">
+      <span class="section-tag">Bloque 3 de 5</span>
+      <h2>Actitud ante el aprendizaje</h2>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">07.</span>¿Has recibido formación específica en atención al cliente o ventas?</span>
+      <div class="options" data-field="formacion_previa">
+        <label class="option"><input type="radio" name="formacion_previa" value="Sí, formación reglada"><span class="option-dot"></span><span class="option-text">Sí, formación reglada</span></label>
+        <label class="option"><input type="radio" name="formacion_previa" value="Sí, pero informal o autodidacta"><span class="option-dot"></span><span class="option-text">Sí, pero informal o autodidacta</span></label>
+        <label class="option"><input type="radio" name="formacion_previa" value="No, pero me interesa"><span class="option-dot"></span><span class="option-text">No, pero me interesa</span></label>
+        <label class="option"><input type="radio" name="formacion_previa" value="No y no lo he necesitado"><span class="option-dot"></span><span class="option-text">No y no lo he necesitado</span></label>
+      </div>
+      <div class="error-msg" id="err-formacion_previa">Selecciona una opción</div>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">08.</span>Cuando aprendes algo nuevo en el trabajo, ¿cómo lo integras mejor?</span>
+      <div class="options" data-field="estilo_aprendizaje">
+        <label class="option"><input type="radio" name="estilo_aprendizaje" value="Leyendo o viendo contenido"><span class="option-dot"></span><span class="option-text">Leyendo o viendo contenido</span></label>
+        <label class="option"><input type="radio" name="estilo_aprendizaje" value="Practicando directamente"><span class="option-dot"></span><span class="option-text">Practicando directamente</span></label>
+        <label class="option"><input type="radio" name="estilo_aprendizaje" value="Con feedback de alguien que me observa"><span class="option-dot"></span><span class="option-text">Con feedback de alguien que me observa</span></label>
+        <label class="option"><input type="radio" name="estilo_aprendizaje" value="Combinando teoría y práctica"><span class="option-dot"></span><span class="option-text">Combinando teoría y práctica</span></label>
+      </div>
+      <div class="error-msg" id="err-estilo_aprendizaje">Selecciona una opción</div>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">09.</span>¿Cómo describirías tu actitud ante el cambio en la forma de trabajar?</span>
+      <div class="options" data-field="actitud_cambio">
+        <label class="option"><input type="radio" name="actitud_cambio" value="Me adapto rápido y con ganas"><span class="option-dot"></span><span class="option-text">Me adapto rápido y con ganas</span></label>
+        <label class="option"><input type="radio" name="actitud_cambio" value="Me adapto pero necesito tiempo"><span class="option-dot"></span><span class="option-text">Me adapto pero necesito tiempo</span></label>
+        <label class="option"><input type="radio" name="actitud_cambio" value="Me cuesta si no veo el beneficio claro"><span class="option-dot"></span><span class="option-text">Me cuesta si no veo el beneficio claro</span></label>
+        <label class="option"><input type="radio" name="actitud_cambio" value="Prefiero la estabilidad"><span class="option-dot"></span><span class="option-text">Prefiero la estabilidad</span></label>
+      </div>
+      <div class="error-msg" id="err-actitud_cambio">Selecciona una opción</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="prevBlock(3)">Atrás</button>
+      <button class="btn-primary" onclick="nextBlock(3)">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- BLOQUE 4 -->
+  <div class="block" id="block-4">
+    <div class="section-header">
+      <span class="section-tag">Bloque 4 de 5</span>
+      <h2>Motivación para el piloto</h2>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">10.</span>¿Qué te motivó a apuntarte?</span>
+      <div class="options" data-field="motivacion_piloto">
+        <label class="option"><input type="radio" name="motivacion_piloto" value="Curiosidad por la herramienta"><span class="option-dot"></span><span class="option-text">Curiosidad por la herramienta</span></label>
+        <label class="option"><input type="radio" name="motivacion_piloto" value="Quiero mejorar en mi trabajo"><span class="option-dot"></span><span class="option-text">Quiero mejorar en mi trabajo</span></label>
+        <label class="option"><input type="radio" name="motivacion_piloto" value="Me lo propuso alguien y me pareció interesante"><span class="option-dot"></span><span class="option-text">Me lo propuso alguien y me pareció interesante</span></label>
+        <label class="option"><input type="radio" name="motivacion_piloto" value="Quiero ver si esto tiene valor real"><span class="option-dot"></span><span class="option-text">Quiero ver si esto tiene valor real</span></label>
+      </div>
+      <div class="error-msg" id="err-motivacion_piloto">Selecciona una opción</div>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">11.</span>¿Cuánto tiempo crees que puedes dedicar a la semana?</span>
+      <div class="options" data-field="tiempo_disponible">
+        <label class="option"><input type="radio" name="tiempo_disponible" value="Menos de 15 minutos"><span class="option-dot"></span><span class="option-text">Menos de 15 minutos</span></label>
+        <label class="option"><input type="radio" name="tiempo_disponible" value="15-30 minutos"><span class="option-dot"></span><span class="option-text">15 a 30 minutos</span></label>
+        <label class="option"><input type="radio" name="tiempo_disponible" value="30-60 minutos"><span class="option-dot"></span><span class="option-text">30 a 60 minutos</span></label>
+        <label class="option"><input type="radio" name="tiempo_disponible" value="Más de 1 hora"><span class="option-dot"></span><span class="option-text">Más de 1 hora</span></label>
+      </div>
+      <div class="error-msg" id="err-tiempo_disponible">Selecciona una opción</div>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">12.</span>¿Qué esperas llevarte al final del mes?</span>
+      <div class="options" data-field="expectativa_final">
+        <label class="option"><input type="radio" name="expectativa_final" value="Más confianza con los clientes"><span class="option-dot"></span><span class="option-text">Más confianza con los clientes</span></label>
+        <label class="option"><input type="radio" name="expectativa_final" value="Técnicas concretas que pueda aplicar"><span class="option-dot"></span><span class="option-text">Técnicas concretas que pueda aplicar</span></label>
+        <label class="option"><input type="radio" name="expectativa_final" value="Datos sobre mi progreso"><span class="option-dot"></span><span class="option-text">Datos sobre mi progreso</span></label>
+        <label class="option"><input type="radio" name="expectativa_final" value="Ver si una herramienta así tiene sentido en mi día a día"><span class="option-dot"></span><span class="option-text">Ver si una herramienta así tiene sentido en mi día a día</span></label>
+      </div>
+      <div class="error-msg" id="err-expectativa_final">Selecciona una opción</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="prevBlock(4)">Atrás</button>
+      <button class="btn-primary" onclick="nextBlock(4)">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- BLOQUE 5 -->
+  <div class="block" id="block-5">
+    <div class="section-header">
+      <span class="section-tag">Bloque 5 de 5</span>
+      <h2>Cómo te ves a ti mismo/a</h2>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">13.</span>¿En qué momento de la interacción con el cliente te sientes menos seguro/a?</span>
+      <div class="options" data-field="momento_inseguridad">
+        <label class="option"><input type="radio" name="momento_inseguridad" value="Al inicio, en los primeros segundos"><span class="option-dot"></span><span class="option-text">Al inicio, en los primeros segundos</span></label>
+        <label class="option"><input type="radio" name="momento_inseguridad" value="Cuando el cliente está de mal humor"><span class="option-dot"></span><span class="option-text">Cuando el cliente está de mal humor</span></label>
+        <label class="option"><input type="radio" name="momento_inseguridad" value="Cuando tengo que proponer algo"><span class="option-dot"></span><span class="option-text">Cuando tengo que proponer algo</span></label>
+        <label class="option"><input type="radio" name="momento_inseguridad" value="Cuando el cliente dice que no"><span class="option-dot"></span><span class="option-text">Cuando el cliente dice que no</span></label>
+      </div>
+      <div class="error-msg" id="err-momento_inseguridad">Selecciona una opción</div>
+    </div>
+
+    <div class="question">
+      <span class="question-label"><span class="question-num">14.</span>Si tuvieras que mejorar algo de tu forma de atender al cliente, ¿qué sería?</span>
+      <div class="options" data-field="area_mejora">
+        <label class="option"><input type="radio" name="area_mejora" value="Ser más natural y menos mecánico/a"><span class="option-dot"></span><span class="option-text">Ser más natural y menos mecánico/a</span></label>
+        <label class="option"><input type="radio" name="area_mejora" value="Tener más recursos cuando la conversación se complica"><span class="option-dot"></span><span class="option-text">Tener más recursos cuando la conversación se complica</span></label>
+        <label class="option"><input type="radio" name="area_mejora" value="Proponer más sin que parezca forzado"><span class="option-dot"></span><span class="option-text">Proponer más sin que parezca forzado</span></label>
+        <label class="option"><input type="radio" name="area_mejora" value="Manejar mejor las negativas"><span class="option-dot"></span><span class="option-text">Manejar mejor las negativas</span></label>
+      </div>
+      <div class="error-msg" id="err-area_mejora">Selecciona una opción</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="prevBlock(5)">Atrás</button>
+      <button class="btn-primary" id="submitBtn" onclick="submitForm()">Enviar</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-block" id="successBlock">
+    <span class="success-icon">🪺</span>
+    <h2>Gracias, ya estás listo/a</h2>
+    <p>Hemos registrado tus respuestas. El lunes recibirás tus credenciales de acceso y podrás empezar tu primer turno en el Hotel Nido.</p>
+    <p style="margin-top:16px">Nos vemos pronto.</p>
+    <p style="margin-top:8px; font-style:italic; font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--arena)">— Mirlo</p>
+  </div>
+
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://iclldomhzkrzootzfevs.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljbGxkb21oemtyem9vdHpmZXZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2NjMzMTQsImV4cCI6MjA5NjIzOTMxNH0.6F9cBSfmUXovVoNgkCELcRMt5Y3feLTlUrVWwxiwnqo';
+
+  const TOTAL_BLOCKS = 5;
+  let currentBlock = 'intro';
+
+  function startForm() {
+    document.getElementById('block-intro').classList.remove('active');
+    document.getElementById('block-0').classList.add('active');
+    document.getElementById('progressWrap').style.display = 'block';
+    currentBlock = 0;
+    updateProgress(0);
+    window.scrollTo(0, 0);
+  }
+
+  function updateProgress(block) {
+    const pct = block === 0 ? 5 : Math.round((block / TOTAL_BLOCKS) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = block + ' / ' + TOTAL_BLOCKS;
+  }
+
+  function showBlock(n) {
+    document.querySelectorAll('.block').forEach(b => b.classList.remove('active'));
+    document.getElementById('block-' + n).classList.add('active');
+    currentBlock = n;
+    updateProgress(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function validateBlock(n) {
+    let valid = true;
+
+    if (n === 0) {
+      const nombre = document.getElementById('nombre').value.trim();
+      const apodo = document.getElementById('apodo').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      toggleError('err-nombre', !nombre);
+      toggleError('err-apodo', !apodo);
+      toggleError('err-email', !emailRe.test(email));
+
+      if (!nombre || !apodo || !emailRe.test(email)) valid = false;
+    } else {
+      const block = document.getElementById('block-' + n);
+      const groups = block.querySelectorAll('.options[data-field]');
+      groups.forEach(group => {
+        const field = group.getAttribute('data-field');
+        const checked = group.querySelector('input[type="radio"]:checked');
+        const errEl = document.getElementById('err-' + field);
+        if (!checked) {
+          if (errEl) { errEl.classList.add('visible'); }
+          valid = false;
+        } else {
+          if (errEl) { errEl.classList.remove('visible'); }
+        }
+      });
+    }
+
+    return valid;
+  }
+
+  function toggleError(id, show) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('visible', show);
+  }
+
+  function nextBlock(n) {
+    if (!validateBlock(n)) return;
+    if (n < TOTAL_BLOCKS) showBlock(n + 1);
+  }
+
+  function prevBlock(n) {
+    if (n > 0) showBlock(n - 1);
+  }
+
+  // Option selection style
+  document.addEventListener('change', function(e) {
+    if (e.target.type === 'radio') {
+      const group = e.target.closest('.options');
+      if (group) {
+        group.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        e.target.closest('.option').classList.add('selected');
+        const field = group.getAttribute('data-field');
+        const errEl = document.getElementById('err-' + field);
+        if (errEl) errEl.classList.remove('visible');
+      }
+    }
+  });
+
+  function getVal(name) {
+    const el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  async function submitForm() {
+    if (!validateBlock(5)) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    btn.textContent = 'Enviando...';
+
+    const data = {
+      nombre: document.getElementById('nombre').value.trim(),
+      apodo: document.getElementById('apodo').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      anos_experiencia: getVal('anos_experiencia'),
+      hoteles_trabajados: getVal('hoteles_trabajados'),
+      tipo_hotel: getVal('tipo_hotel'),
+      gestion_quejas: getVal('gestion_quejas'),
+      frecuencia_venta: getVal('frecuencia_venta'),
+      reaccion_rechazo: getVal('reaccion_rechazo'),
+      formacion_previa: getVal('formacion_previa'),
+      estilo_aprendizaje: getVal('estilo_aprendizaje'),
+      actitud_cambio: getVal('actitud_cambio'),
+      motivacion_piloto: getVal('motivacion_piloto'),
+      tiempo_disponible: getVal('tiempo_disponible'),
+      expectativa_final: getVal('expectativa_final'),
+      momento_inseguridad: getVal('momento_inseguridad'),
+      area_mejora: getVal('area_mejora')
+    };
+
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/cuestionario_inicial', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) {
+        document.querySelectorAll('.block').forEach(b => b.classList.remove('active'));
+        document.getElementById('progressWrap').style.display = 'none';
+        document.getElementById('successBlock').classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const err = await res.json();
+        console.error(err);
+        btn.classList.remove('loading');
+        btn.textContent = 'Enviar';
+        alert('Ha habido un error al enviar. Por favor inténtalo de nuevo.');
+      }
+    } catch (e) {
+      console.error(e);
+      btn.classList.remove('loading');
+      btn.textContent = 'Enviar';
+      alert('Ha habido un error de conexión. Por favor inténtalo de nuevo.');
+    }
+  }
+</script>
+
+</body>
+</html>
